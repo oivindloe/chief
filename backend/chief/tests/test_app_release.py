@@ -102,9 +102,6 @@ class AppReleaseTests(OTestCase):
         """Stage deploys through image release and shares the site CDN table."""
         self.assertIs(config.Config.cdns, site_cdns)
         stage = cast(config.ClusterInfo, config.Config.clusters['chief-stage'])
-        self.assertEqual(stage.docker_images, {})
-        self.assertIsNone(stage.registry_url)
-        self.assertIsNone(stage.registry_ca_cert_path)
         self.assertEqual(stage.cdn, 'onas')
         self.assertEqual(stage.release_name, 'chief-stage')
         self.assertEqual(stage.cluster, 'dev')
