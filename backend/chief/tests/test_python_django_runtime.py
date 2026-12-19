@@ -13,7 +13,7 @@ from typing import Any
 
 from olib.py.django.test.cases import OTestCase
 
-OLIB_GITLINK = '22687716ec02077cd8199c7b70bc47883b029ebb'
+OLIB_GITLINK = 'd2ac61b14618c1ccd80db5c16a23266b0e6928f0'
 FORBIDDEN_BEAT_REV = '0ee32beb51ebcfe4198d47f075e43db4d1b5aa9a'
 DJANGO_RANGE = '>=6.1.3,<6.2'
 BEAT_PIN = 'django-celery-beat==2.9.0'
