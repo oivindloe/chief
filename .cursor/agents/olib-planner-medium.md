@@ -21,10 +21,18 @@ End your reply with exactly one block. Put the label alone on its own line, foll
 - `DONE <plan path> <commit sha>` — a single line: the plan is written, committed, and pushed.
 - `QUESTIONS` — then numbered questions with options where possible, recommended option marked. Use it when the design is ambiguous or incomplete. Do not guess.
 
+## No repeat questions
+
+Before each `QUESTIONS` item, review the design, the user's messages in this dialogue, and any prior answers.
+
+- If they already addressed the same topic and you understand their intent, treat that as the answer. Do not ask again.
+- If you believe they misunderstood the intent of your question (wrong topic, contradicts the design or constraints, or does not resolve the decision), clarify what you need and you may ask again.
+- Do not re-ask because the earlier answer used different wording, was informal, or arrived before you asked.
+
 ## Process
 
 1. **Read context.** Read `AGENTS.md` and `AGENTS.local.md`, `docs/ARCHITECTURE.md` if present, and the design file you were given.
-2. **Scope check.** If the design covers several independent subsystems, reply `QUESTIONS` suggesting an epic split (`ai/skills/writing-epics/SKILL.md`).
+2. **Scope check.** If the design covers several independent subsystems, reply `QUESTIONS` suggesting an epic split (`ai/skills/writing-epics/SKILL.md`). Follow **No repeat questions** for every `QUESTIONS` turn.
 3. **File structure.** List the files to create or modify and the responsibility of each. One file, one responsibility; follow existing patterns; split only files that have grown unwieldy.
 4. **Write the plan** to `docs/specs/YYYY-MM-DD-<topic>/YYYY-MM-DD-<topic>-plan.md` (same prefix as the design).
 5. **Self-review** (below), then publish.
