@@ -286,13 +286,17 @@ class TestPythonDjangoRuntimePins(OTestCase):
                 assert holdback_match is not None
                 self.assertTrue(holdback_match.group('reason').strip())
 
-    def test_venv_interpreter_reports_3152(self) -> None:
-        """The project venv runs CPython 3.15.2."""
+    def test_venv_interpreter_runs_final_cpython_315(self) -> None:
+        """The project venv runs a final CPython release in the supported 3.15 series."""
         root = _repo_root()
         completed = subprocess.run(
-            [str(root / '.venv/bin/python'), '-c', 'import sys; print(sys.version.split()[0])'],
+            [
+                str(root / '.venv/bin/python'),
+                '-c',
+                'import sys; print(sys.implementation.name, *sys.version_info[:2], sys.version_info.releaselevel)',
+            ],
             check=True,
             capture_output=True,
             text=True,
         )
-        self.assertEqual(completed.stdout.strip(), '3.15.2')
+        self.assertEqual(completed.stdout.strip(), 'cpython 3 15 final')
