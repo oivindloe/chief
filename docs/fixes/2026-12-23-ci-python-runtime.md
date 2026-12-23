@@ -40,3 +40,5 @@ prereleases.
 ## Links
 
 - [Failing CI run](https://github.com/oivindloe/chief/actions/runs/51430916064)
+
+- [Pull request](https://github.com/oivindloe/chief/pull/82)
